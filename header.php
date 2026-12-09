@@ -26,7 +26,7 @@ if( $analytics ){echo $analytics;}
   // print_r($graphic);
   // echo '</pre>';
 ?>
-<?php if( $on[0] == 'yes' && is_front_page() ) : ?>
+<?php if( is_array($on) && isset($on[0]) && $on[0] == 'yes' && is_front_page() ) : ?>
   <div style='display:none'>
     <div id='inline_content' class="ajax popup">
       <?php if( $link ) { ?><a href="<?php echo $link; ?>" target="_blank"><?php } ?>

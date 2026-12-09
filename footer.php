@@ -85,7 +85,7 @@
 
 <?php 
 $on = get_field('turn_on', 'option');
-if( $on[0] == 'yes' && is_front_page() ) : ?>
+if( is_array($on) && isset($on[0]) && $on[0] == 'yes' && is_front_page() ) : ?>
 <script type="text/javascript">
   window.onload = function() {
     $.colorbox({inline:true, href:".ajax"});
