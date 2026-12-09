@@ -15,6 +15,9 @@ wp_head();
 $analytics = get_field('analytics', 'option');
 if( $analytics ){echo $analytics;}
 ?>
+	
+	<meta name="google-site-verification" content="m91Pj-i5YDrJwJr9VP1RD7T7JOXZmVyj8E_11q5A9hM" />
+	
 </head>
 <?php $custom_class = (has_banner()) ? 'hasbanner':'nobanner'; ?>
 <body <?php body_class($custom_class); ?>>

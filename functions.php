@@ -64,3 +64,97 @@ require get_template_directory() . '/inc/block-all-registration-and-comments.php
  * Load Jetpack compatibility file.
  */
 require get_template_directory() . '/inc/jetpack.php';
+
+add_shortcode('custom_blog_cards', 'render_custom_blog_cards');
+
+function render_custom_blog_cards($atts) {
+
+    ob_start();
+
+    $query = new WP_Query([
+        'post_type'      => 'post',
+        'posts_per_page' => 6,
+        'post_status'    => 'publish',
+    ]);
+
+    if ($query->have_posts()) {
+        echo '<div class="custom-blog-cards">';
+
+        while ($query->have_posts()) {
+            $query->the_post();
+            ?>
+            <div class="blog-card">
+                <a href="<?php the_permalink(); ?>">
+                    <?php if (has_post_thumbnail()) : ?>
+                        <div class="blog-thumb">
+                            <?php the_post_thumbnail('medium'); ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <h3><?php the_title(); ?></h3>
+                    <p><?php echo wp_trim_words(get_the_excerpt(), 18); ?></p>
+                </a>
+            </div>
+			<style>
+				img{
+					max-width: 100% !important;
+				}
+				.custom-blog-cards img {
+					max-height: 180px;
+					overflow: hidden;
+					object-fit:cover;
+				}
+				.custom-blog-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.blog-card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.blog-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+.blog-thumb img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.blog-card h3 {
+    font-size: 18px;
+    margin: 16px;
+}
+
+.blog-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 16px 16px;
+    color: #666;
+}
+
+			</style>
+            <?php
+        }
+
+        echo '</div>';
+        wp_reset_postdata();
+    }
+
+    return ob_get_clean();
+}
