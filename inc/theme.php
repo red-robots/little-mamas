@@ -315,3 +315,17 @@ class WP_Image_Size_Limit {
 }
 $WP_Image_Size_Limit = new WP_Image_Size_Limit;
 add_action('admin_head', array($WP_Image_Size_Limit, 'load_styles'));
+
+/*
+ * Accessibility: tell screen-reader users when a menu link opens a new tab.
+ * Applies to any menu item with "Open link in a new tab" checked. Links that
+ * get target="_blank" later (e.g. from WP External Links) are covered by
+ * assets/js/a11y.js.
+ */
+function bellaworks_menu_new_tab_note( $title, $item ) {
+	if ( isset( $item->target ) && '_blank' === $item->target && false === strpos( $title, 'new-tab-note' ) ) {
+		$title .= '<span class="sr new-tab-note"> (opens in a new tab)</span>';
+	}
+	return $title;
+}
+add_filter( 'nav_menu_item_title', 'bellaworks_menu_new_tab_note', 10, 2 );

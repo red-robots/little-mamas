@@ -1,0 +1,177 @@
+/*
+ * Accessibility fixes for the header (loaded after style.css, see inc/scripts.php).
+ * Plain CSS so it ships without a Sass rebuild. The nav breakpoint in
+ * style.css is 820px (desktop) / 819px (mobile).
+ */
+
+/* ------------------------------------------------------------------
+ * 1a. Desktop sub-menus
+ * Closed sub-menus were only collapsed to height:0, so screen readers still
+ * read them and Tab still reached their links. visibility:hidden removes
+ * them from both; hover (mouse) and .submenu-open (toggle button) show them.
+ * The existing "transition: all .4s" also animates visibility, so the
+ * hover-out collapse still plays. On mobile the sub-menus are always shown
+ * inside the open menu, so this is desktop only.
+ * ------------------------------------------------------------------ */
+@media (min-width: 820px) {
+	.main-navigation ul.sub-menu {
+		visibility: hidden;
+	}
+	.main-navigation li:hover > ul.sub-menu,
+	.main-navigation li.submenu-open > ul.sub-menu {
+		visibility: visible;
+	}
+	/* Same look as the hover state in style.css. */
+	.main-navigation li.submenu-open ul.sub-menu {
+		height: auto;
+		padding: 20px 0;
+		background-color: #f8edd6;
+	}
+	.main-navigation ul.menu > li.submenu-open > a {
+		color: #b89c46;
+	}
+}
+
+/* Sub-menu toggle: invisible to mouse users (they still use hover), shown as
+ * a small caret when it has keyboard focus or its menu is open. */
+.main-navigation .submenu-toggle {
+	position: absolute;
+	right: 2px;
+	top: 50%;
+	width: 1px;
+	height: 1px;
+	margin: -7px 0 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #231f20;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	cursor: pointer;
+	line-height: 1;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.main-navigation .submenu-toggle:focus,
+.main-navigation li.submenu-open > .submenu-toggle {
+	width: 14px;
+	height: 14px;
+	clip: auto;
+	overflow: visible;
+}
+.main-navigation .submenu-toggle::before {
+	content: "";
+	display: block;
+	width: 0;
+	height: 0;
+	margin: 4px auto 0;
+	border-left: 4px solid transparent;
+	border-right: 4px solid transparent;
+	border-top: 5px solid currentColor;
+}
+.main-navigation li.submenu-open > .submenu-toggle::before {
+	border-top: 0;
+	border-bottom: 5px solid currentColor;
+}
+@media screen and (max-width: 819px) {
+	.main-navigation .submenu-toggle {
+		display: none;
+	}
+}
+
+/* ------------------------------------------------------------------
+ * 3. Order / Reservations buttons
+ * Same box as the old <a> links (.topmenu a in style.css).
+ * ------------------------------------------------------------------ */
+.topmenu button#reservationsBtn,
+.topmenu button#orderOption {
+	-webkit-appearance: none;
+	appearance: none;
+	display: inline-block;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	font-family: inherit;
+	font-weight: inherit;
+	letter-spacing: inherit;
+	text-decoration: none;
+	color: #FFF;
+	text-transform: uppercase;
+	font-size: 14px;
+	line-height: 1.2;
+	padding: 6px 14px;
+	float: left;
+	position: relative;
+	z-index: 30;
+	cursor: pointer;
+}
+.topmenu button#reservationsBtn.green { background: #1d4223; }
+.topmenu button#reservationsBtn.green:hover { background: #4a684f; }
+.topmenu button#orderOption.orange { background: #e23e26; margin-left: 8px; }
+.topmenu button#orderOption.orange:hover { background: #e86551; }
+.topmenu button#orderOption.orange:before {
+	content: "";
+	display: block;
+	width: 2px;
+	height: 100%;
+	background: #b89c46;
+	position: absolute;
+	top: 0;
+	left: -5px;
+}
+
+/* Close button in the Order list (was a non-focusable <span>). */
+.order-options .closediv button#close-order {
+	-webkit-appearance: none;
+	appearance: none;
+	background: transparent;
+	border-top: 0;
+	border-left: 0;
+	border-right: 0;
+	border-radius: 0;
+	margin: 0;
+	font-family: inherit;
+	letter-spacing: inherit;
+}
+
+/* Reservations dialog close (was an <a href="javascript:void(0)">). The
+ * visible "X" still comes from .popupClose:after in style.css. */
+.reservationPopUpBox button.popupClose {
+	-webkit-appearance: none;
+	appearance: none;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	padding: 0;
+	margin: 0;
+	font-family: inherit;
+	line-height: 1;
+	cursor: pointer;
+	z-index: 2;
+}
+.reservationPopUpBox .focus-guard {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+}
+
+/* ------------------------------------------------------------------
+ * Visible keyboard focus (normalize sets button:focus { outline: 0 }).
+ * ------------------------------------------------------------------ */
+.site-header button:focus-visible,
+.site-header a:focus-visible,
+.reservationPopUpBox button:focus-visible,
+.reservationPopUpBox iframe:focus-visible {
+	outline: 2px solid #231f20;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 4px rgba(255, 255, 255, .8);
+}
+.topmenu button:focus-visible,
+.order-options a:focus-visible,
+.order-options button:focus-visible {
+	outline: 2px solid #FFF;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 4px rgba(0, 0, 0, .55);
+}

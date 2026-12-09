@@ -40,17 +40,7 @@ jQuery(document).ready(function ($) {
     }
   });
 
-  /* Order Option */
-  $(document).on("click", "#orderOption", function (e) {
-    e.preventDefault();
-    if ($("div.order-options").length > 0) {
-      $("div.order-options").slideToggle(300);
-    }
-  });
-  $(document).on("click", "#closeOrder", function (e) {
-    e.preventDefault();
-    $("#orderOption").trigger('click');
-  });
+  /* Order Option: moved to assets/js/a11y.js (button with aria-expanded) */
 
   /* Resize Height of Top Noise Bakground */
   resize_topbg();

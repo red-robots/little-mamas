@@ -37,7 +37,7 @@
                 <span class="sp span1">FOLLOW US</span>
                 <span class="sp span2">
                   <?php foreach ($social_links as $k=>$e) { ?>
-                    <a class="<?php echo $k ?>" href="<?php echo $e[0] ?>" target="_blank"><i class="<?php echo $e[1] ?>"></i><span class="sr-only"><?php echo $k ?></span></a>
+                    <a class="<?php echo $k ?>" href="<?php echo $e[0] ?>" target="_blank" rel="noopener"><i class="<?php echo $e[1] ?>" aria-hidden="true"></i><span class="sr-only">Little Mama's on <?php echo ucfirst( $k ) ?> (opens in a new tab)</span></a>
                   <?php } ?>
                 </span>
               </div>
@@ -60,7 +60,7 @@
             ?>
             <div class="info">
               <?php if ($attachment_link) { ?>
-                <a href="<?php echo $attachment_link ?>" target="_blank"><img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" /></a>
+                <a href="<?php echo $attachment_link ?>" target="_blank" rel="noopener"><img src="<?php echo $p['url'] ?>" alt="<?php echo esc_attr( $p['title'] ) ?>" /><span class="sr new-tab-note"> (opens in a new tab)</span></a>
               <?php } else { ?>
                 <img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" />
               <?php } ?>
@@ -77,7 +77,7 @@
         <?php } ?>
         
       </div>
-      <div class="siteby">Designed by <a href="https://bellaworksweb.com" target="_blank">BW</a></div>
+      <div class="siteby">Designed by <a href="https://bellaworksweb.com" target="_blank" rel="noopener">BW<span class="sr new-tab-note"> (opens in a new tab)</span></a></div>
     </div>
 
   </footer><!-- #colophon -->
@@ -95,38 +95,23 @@ if( is_array($on) && isset($on[0]) && $on[0] == 'yes' && is_front_page() ) : ?>
 
 <?php  $store_locations = get_field('store_locations','option');
 if($store_locations) { ?>
-<div class="reservationPopUpBox animated">
+<div class="reservationPopUpBox animated" id="reservations-dialog" role="dialog" aria-modal="true" aria-labelledby="reservations-dialog-title" aria-describedby="reservations-dialog-desc">
+  <span class="focus-guard" tabindex="0"></span>
   <div class="popupContent">
-      <a href="javascript:void(0)" class="popupClose"><span class="sr-only">Close Popup</span></a>
+      <button type="button" class="popupClose" aria-label="Close reservations"></button>
     <div class="popTitle">
-      <h3>RESERVATIONS</h3>
-      <p>Select a location.</p>
+      <h3 id="reservations-dialog-title">RESERVATIONS</h3>
+      <p id="reservations-dialog-desc">Select a location.</p>
     </div>
     <div class="locationList">
 <!-- OpenTable Widget -->
    <script type='text/javascript' src='//www.opentable.com/widget/reservation/loader?rid=1530748&rid=1143589&rid=1376470&type=multi&theme=standard&color=1&dark=false&iframe=true&domain=com&lang=en-US&newtab=false&ot_source=Restaurant%20website&cfe=true'></script>
     </div>  
   </div>
+  <span class="focus-guard" tabindex="0"></span>
 </div>
 <?php } ?>
-<script>
-jQuery(document).ready(function($){
-  $(document).on('click','.reservationPopUpBox .popupClose', function(e){
-    e.preventDefault();
-    $('.reservationPopUpBox').hide();
-    $('.reservationPopUpBox').removeClass('fadeIn');
-  });
-  $(document).on('click','#reservationsBtn', function(e){
-    e.preventDefault();
-    $('.reservationPopUpBox').show();
-    $('.reservationPopUpBox').addClass('fadeIn');
-  });
-  $('.reservationPopUpBox .store-address a').not('.soon').on('click', function(e){
-    $('.reservationPopUpBox').hide();
-    $('.reservationPopUpBox').removeClass('fadeIn');
-  });
-});
-</script>
+<?php /* Reservations dialog open/close/focus handling: assets/js/a11y.js */ ?>
 <?php wp_footer(); ?>
 
 </body>

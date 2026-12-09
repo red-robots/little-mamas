@@ -29,9 +29,17 @@ if( $analytics ){echo $analytics;}
 <?php if( is_array($on) && isset($on[0]) && $on[0] == 'yes' && is_front_page() ) : ?>
   <div style='display:none'>
     <div id='inline_content' class="ajax popup">
-      <?php if( $link ) { ?><a href="<?php echo $link; ?>" target="_blank"><?php } ?>
-        <img src="<?php echo $graphic['sizes']['medium_large']; ?>">
-      <?php if( $link ) { ?></a><?php } ?>
+      <?php
+      $graphic_alt = '';
+      if ( is_array( $graphic ) ) {
+        foreach ( array( 'alt', 'description', 'caption', 'title' ) as $k ) {
+          if ( ! empty( $graphic[ $k ] ) ) { $graphic_alt = $graphic[ $k ]; break; }
+        }
+      }
+      ?>
+      <?php if( $link ) { ?><a href="<?php echo $link; ?>" target="_blank" rel="noopener"><?php } ?>
+        <img src="<?php echo $graphic['sizes']['medium_large']; ?>" alt="<?php echo esc_attr( $graphic_alt ); ?>">
+      <?php if( $link ) { ?><span class="sr new-tab-note"> (opens in a new tab)</span></a><?php } ?>
     </div>
   </div>
 <?php endif; ?>
@@ -61,30 +69,27 @@ if( $analytics ){echo $analytics;}
       <?php if ($order_options || $reservation_link) { ?>
       <div class="topmenu">
         <div class="links">
-          <a href="javascript:void(0)" id="reservationsBtn" class="green"><?php echo $reservation_title ?></a>
-          <?php if ($reservation_title && $reservation_link) { ?>
-            <!-- <div id="resyButton-9PTNB768ZJ" class="green"><?php echo $reservation_title ?></div></div> -->
-            <!-- <div id="resyButton-9PTNB768ZJ" class="green"></div> -->
-          <?php } ?>
+          <button type="button" id="reservationsBtn" class="green" aria-haspopup="dialog" aria-controls="reservations-dialog"><?php echo $reservation_title ?></button>
           <?php if ($order_options) { ?>
-            <a href="#" id="orderOption" class="orange">Order</a>
-            <div class="order-options">
+            <button type="button" id="orderOption" class="orange" aria-expanded="false" aria-controls="order-options">Order</button>
+            <div class="order-options" id="order-options">
               <?php foreach ($order_options as $o) {
                 $o_link = $o['link'];
                 $o_logo = $o['logo'];
                 $o_text = $o['text']; ?>
                 <?php if ($o_link && $o_logo) { ?>
                   <div class="orderlink">
-                    <a href="<?php echo $o_link ?>" target="_blank">
-                      <img src="<?php echo $o_logo['url'] ?>" alt="<?php echo $o['logo']['title'] ?>">
+                    <a href="<?php echo $o_link ?>" target="_blank" rel="noopener">
+                      <img src="<?php echo $o_logo['url'] ?>" alt="<?php echo $o_text ? '' : esc_attr( $o['logo']['title'] ) ?>">
                       <?php if ($o_text) { ?>
                       <span class="text"><?php echo $o_text ?></span>
                       <?php } ?>
+                      <span class="sr new-tab-note"> (opens in a new tab)</span>
                     </a>
                   </div>
                 <?php } ?>
               <?php } ?>
-              <div id="closeOrder" class="closediv clear"><span id="close-order">Close</span></div>
+              <div id="closeOrder" class="closediv clear"><button type="button" id="close-order" class="close-options">Close<span class="sr"> order options</span></button></div>
             </div>
           <?php } ?>
         </div>
@@ -101,8 +106,8 @@ if( $analytics ){echo $analytics;}
                   <a href="<?php bloginfo('url'); ?>"><?php bloginfo('name'); ?></a>
                 </h1>
             <?php } ?>
-        <button id="toggleMenu" class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><span class="sr-only">MENU</span><span class="bar"></span></button>
-        <nav id="site-navigation" class="main-navigation" role="navigation">
+        <button type="button" id="toggleMenu" class="menu-toggle" aria-controls="site-navigation" aria-expanded="false"><span class="sr-only">MENU</span><span class="bar"></span></button>
+        <nav id="site-navigation" class="main-navigation" role="navigation" aria-label="Main">
           <?php wp_nav_menu( array( 'theme_location' => 'primary', 'menu_id' => 'primary-menu','container_class'=>'main-menu' ) ); ?>
         </nav><!-- #site-navigation -->
       </div>
