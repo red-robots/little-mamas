@@ -103,29 +103,8 @@ if($store_locations) { ?>
       <p>Select a location.</p>
     </div>
     <div class="locationList">
-      <?php foreach($store_locations as $s) { 
-      $address = $s['address'];
-      $reservationLink = $s['reservation_link']; 
-        $is_coming_soon = ($s['coming_soon']=='yes') ? true : false; 
-        if($is_coming_soon) {
-        $reservationLink = "javascript:void(0)";
-      }
-      ?>
-        <?php if ($address && $reservationLink) { ?>
-          <?php if($is_coming_soon) { ?>
-            <div class="store-address coming--soon">
-              <small>Coming Soon</small>
-              <a href="<?php echo $reservationLink ?>" class="soon" disabled="true">
-                <?php echo $address; ?>
-              </a>
-            </div>
-          <?php } else { ?>
-            <div class="store-address">
-            <a href="<?php echo $reservationLink ?>" target="_blank"><?php echo $address; ?></a>
-            </div>
-          <?php } ?>
-        <?php } ?>
-      <?php } ?>
+<!-- OpenTable Widget -->
+   <script type='text/javascript' src='//www.opentable.com/widget/reservation/loader?rid=1530748&rid=1143589&rid=1376470&type=multi&theme=standard&color=1&dark=false&iframe=true&domain=com&lang=en-US&newtab=false&ot_source=Restaurant%20website&cfe=true'></script>
     </div>  
   </div>
 </div>
