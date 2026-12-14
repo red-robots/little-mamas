@@ -267,7 +267,32 @@
 		});
 	}
 
+	/* ------------------------------------------------------------------
+	 * Marqii menu embed: its section titles are <h3> straight after the
+	 * page <h1>. Shift its headings up one level for screen readers
+	 * (aria-level only, so nothing changes visually). The embed renders
+	 * and re-renders itself, so watch for new headings.
+	 * ------------------------------------------------------------------ */
+	function fixMarqiiHeadings() {
+		if (!window.MutationObserver) { return; }
+		function apply() {
+			var hs = document.querySelectorAll('.marqii-menus h3:not([aria-level]), .marqii-menus h4:not([aria-level]), .marqii-menus h5:not([aria-level])');
+			for (var i = 0; i < hs.length; i++) {
+				hs[i].setAttribute('aria-level', String(parseInt(hs[i].tagName.charAt(1), 10) - 1));
+			}
+		}
+		var pending = false;
+		var obs = new MutationObserver(function () {
+			if (pending) { return; }
+			pending = true;
+			setTimeout(function () { pending = false; apply(); }, 50);
+		});
+		obs.observe(document.body, { childList: true, subtree: true });
+		apply();
+	}
+
 	$(function () {
+		fixMarqiiHeadings();
 		markNewTabLinks(document);
 		initSubmenus();
 		initMobileMenu();

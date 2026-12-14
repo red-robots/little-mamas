@@ -91,7 +91,7 @@ function render_custom_blog_cards($atts) {
                         </div>
                     <?php endif; ?>
 
-                    <h3><?php the_title(); ?></h3>
+                    <h3 aria-level="2"><?php the_title(); ?></h3>
                     <p><?php echo wp_trim_words(get_the_excerpt(), 18); ?></p>
                 </a>
             </div>

@@ -62,7 +62,7 @@
               <?php if ($attachment_link) { ?>
                 <a href="<?php echo $attachment_link ?>" target="_blank" rel="noopener"><img src="<?php echo $p['url'] ?>" alt="<?php echo esc_attr( $p['title'] ) ?>" /><span class="sr new-tab-note"> (opens in a new tab)</span></a>
               <?php } else { ?>
-                <img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" />
+                <img src="<?php echo $p['url'] ?>" alt="<?php echo esc_attr( $p['title'] ) ?>" />
               <?php } ?>
             </div>  
             <?php } ?>
@@ -88,7 +88,24 @@ $on = get_field('turn_on', 'option');
 if( is_array($on) && isset($on[0]) && $on[0] == 'yes' && is_front_page() ) : ?>
 <script type="text/javascript">
   window.onload = function() {
-    $.colorbox({inline:true, href:".ajax"});
+    // Accessibility: name the dialog, mark it modal, and put focus
+    // somewhere sensible after it closes (it opens on load, so there
+    // is no earlier focus to return to). No visual change.
+    $.colorbox({
+      inline: true,
+      href: ".ajax",
+      returnFocus: false,
+      onComplete: function () {
+        $('#colorbox').attr({ 'aria-modal': 'true', 'aria-label': 'Special offer' });
+      },
+      onClosed: function () {
+        var page = document.getElementById('page');
+        if (page) {
+          page.setAttribute('tabindex', '-1');
+          page.focus({ preventScroll: true });
+        }
+      }
+    });
   }
 </script>
 <?php endif; ?>

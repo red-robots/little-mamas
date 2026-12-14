@@ -1,6 +1,8 @@
 <?php get_header(); ?>
 <div id="primary" class="content-area homecontent">
   <main id="main" class="wrapper">
+  <?php // Accessibility: the homepage has no visible page title, so give it a hidden <h1>. ?>
+  <h1 class="sr"><?php bloginfo('name'); ?></h1>
   <?php while ( have_posts() ) : the_post(); ?>
     <?php
     $home1_image = get_field("home1_image");
@@ -11,7 +13,7 @@
       <div class="flexrow">
         <?php if ($home1_image) { ?>
         <div class="imagecol">
-          <img src="<?php echo $home1_image['url'] ?>" alt="<?php echo $home1_image['title'] ?>" />
+          <img src="<?php echo $home1_image['url'] ?>" alt="<?php echo esc_attr( $home1_image['alt'] ? $home1_image['alt'] : $home1_image['title'] ) ?>" />
         </div>  
         <?php } ?>
 
@@ -30,7 +32,7 @@
       // echo '<pre>';
       // print_r($menus);
     ?>
-  <section class="food-menu cf">
+  <section class="food-menu cf" aria-labelledby="home-menus-title">
     <div class="inner">
       <div class="wrapper">
         <div class="rectangle">
@@ -38,7 +40,7 @@
           <div class="layer1">
             <div class="layer2"><div class="top"></div><div class="bottom"></div></div>
             <div class="flexrow info">
-              <div class="section-title"><span>Menus</span></div>
+              <div class="section-title" id="home-menus-title"><span>Menus</span></div>
               <div class="food-menu-items">
                 <?php foreach ($menus as $m) { 
                 // $pagelink = ($m['pdf_link']) ? $m['pdf_link'] : "#";
@@ -70,7 +72,7 @@
   $store_locations = get_field('store_locations','option');
   ?>
 
-  <section class="section-contact cf"<?php echo $contactStyle ?>>
+  <section class="section-contact cf" aria-label="Locations"<?php echo $contactStyle ?>>
     <div class="wrapper">
       <div class="flexwrap">
         <?php if($store_locations) { ?>
